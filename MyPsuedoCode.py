@@ -45,13 +45,13 @@ pendown()
 right(90)
 forward(550)
 end_fill()
-   
+
 
 # Make a dictionary
 
 myMovies= {
 "Spider-Man NWH": "by Jon Watts",
-"Avengers Endgame Encore": "by Anthony Russo and Jose Russo ",
+"Avengers Endgame Encore": "by Anthony Russo and Joe Russo",
 "The Hunger games": "by Suzanne Collins",
 "Batman:Court of owls": "by Scott Snyder",
 "Game Dev Using python": "by James R. Parker",
@@ -60,97 +60,59 @@ myMovies= {
 }
 
 
-
-# Print the title
-write("Jose's Bookshelf", font=("Courirer", 24, "bold"))
-
-
-
-
-# Make a stamp
+# Make the squares
+# the turtle is facing up after drawing the shelf, so turn it to face right
 penup()
-color("black")
-goto(-310,150)
-pendown()
-# First square
+setheading(0)
 pensize(5)
-color("black")
-#Repeats the next for loop to make the other squares
-for i in range(3):
-    set
-    for i in range(4):
-        begin_fill()
-        #Makes the square
-        for i in range(4):
-            forward(100)
-            right(90)
-        penup()
-        print(pos())
-        setx(xcor() +150)   
-        end_fill()
 
-goto(-310,-50)
-pendown()
-x = -320
+# where the first square goes
+x = -310
 y = 150
+count = 0
 
-for i in range (3):
+# Repeat this for every movie in the dictionary
+for movies, director in myMovies.items():
+
+    # draw the black square
+    color("black")
+    penup()
+    goto(x, y)
+    pendown()
     begin_fill()
     for i in range(4):
         forward(100)
         right(90)
-    print(pos())
-    penup()
-    setx(xcor() +150)   
     end_fill()
     penup()
-color("white")   
-goto(-310,200)
-penup()
-goto(x + 6, y - 22)
 
+    # write the movie name cut into 3 pieces so it fits
+    color("white")
+    goto(x + 6, y - 20)
+    write(movies[0:12], font=("Courier", 8, "bold"))
+    goto(x + 6, y - 32)
+    write(movies[12:24], font=("Courier", 8, "bold"))
+    goto(x + 6, y - 44)
+    write(movies[24:36], font=("Courier", 8, "bold"))
 
-
-
-#     # write the movie name cut into 3 pieces so it fits 
-# write([0:12], font=("Courier", 5, "bold"))
-# goto(x + 6, y - 36)
-# write(myMovies[12:24], font=("Courier", 5, "bold"))
-# goto(x + 6, y - 50)
-# write(myMovies[24:36], font=("Courier", 5, "bold"))
-
-#     # write the director
-# goto(x + 6, y - 78)
-# write("director:", font=("Courier", 8, "bold"))
-# goto(x + 6, y - 92)
-# write("director:"[0:12], font=("Courier", 8, "bold"))
-# goto(x + 6, y - 106)
-# write("director:"[12:24], font=("Courier", 8, "bold"))
-# goto(x + 6, y - 120)
-# write("director:"[24:36], font=("Courier", 8, "bold"))
+    # write the director cut into 3 pieces too
+    goto(x + 6, y - 62)
+    write(director[0:12], font=("Courier", 8, "normal"))
+    goto(x + 6, y - 74)
+    write(director[12:24], font=("Courier", 8, "normal"))
+    goto(x + 6, y - 86)
+    write(director[24:36], font=("Courier", 8, "normal"))
 
     # move onto the next box
-x = x + 158
+    x = x + 150
+    count = count + 1
 
-for movies, director in myMovies.items():
-    write(movies, font=("Courier", 12, "normal"))
-    setx(xcor () +100)
-    
-    
+    # after 4 boxes go down to the second row
+    if count == 4:
+        x = -310
+        y = -50
 
-    
-    # move to the top of the box
-penup()
-
-    # write the movie name cut into 3 pieces so it fits 
-color("white")
-    
-
-
-    
-    
-
-
+done()
 
 # penup()
 # right(90)
